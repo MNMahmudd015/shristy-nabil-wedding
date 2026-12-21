@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Anika Jahan Shristy &amp; Mir Nabil Mahmud</title>
+  <meta name="description" content="In the name of Almighty Allah — We cordially request the pleasure of your gracious presence and blessings at the Wedding Ceremony of Anika Jahan Shristy & Mir Nabil Mahmud on Saturday, 16 January 2027 at 7:00 PM." />
+
+  <!-- Open Graph / WhatsApp / Messenger Preview -->
+  <meta property="og:title" content="Royal Wedding Invitation — Anika Jahan Shristy & Mir Nabil Mahmud" />
+  <meta property="og:description" content="Saturday, 16 January 2027 · 7:00 PM · Emmanuelle's Convention Center, Dhanmondi, Dhaka. Tap to open the royal seal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/venue-hall.jpg" />
+
+  <!-- Google Fonts: Arabic Calligraphy, Mughal Display Serif, Script & Luxury Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Golden Dust & Lantern Shimmer Canvas -->
+  <canvas id="goldCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Controls (visible after envelope opens) -->
+  <div id="floatingControls" class="floating-controls hidden" aria-label="Invitation controls">
+    <button id="musicToggleBtn" class="control-pill" type="button" title="Toggle Royal Music" aria-label="Toggle Royal Music">
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span id="musicLabel" class="control-label">Music On</span>
+    </button>
+    <button id="replayEnvelopeBtn" class="control-pill control-icon-only" type="button" title="Replay Envelope" aria-label="Replay Wax Seal Envelope">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: ROYAL MUGHAL WAX SEAL ENVELOPE OPENING
+       ========================================================= -->
+  <section id="envelopeStage" class="envelope-stage" aria-label="Royal Wedding Envelope">
+    <div class="envelope-ambient-arch" aria-hidden="true"></div>
+
+    <div class="envelope-intro">
+      <p class="envelope-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <p id="personalizedGreeting" class="envelope-greeting">Assalamu Alaikum, Dear Honored Guest</p>
+      <h1 class="envelope-headline">A Royal Wedding Invitation</h1>
+    </div>
+
+    <div id="envelopeScene" class="envelope-scene" role="button" tabindex="0" aria-label="Tap the Royal Wax Seal to open your wedding invitation">
+      <div class="envelope-wrapper">
+        <!-- Back of Envelope -->
+        <div class="envelope-back"></div>
+
+        <!-- Inner Royal Card Preview (rises out when opened) -->
+        <div class="envelope-card-preview">
+          <div class="preview-inner-border">
+            <span class="preview-tag">Wedding Ceremony</span>
+            <span class="preview-names">Shristy &amp; Nabil</span>
+            <span class="preview-date">16 · January · 2027</span>
+          </div>
+        </div>
+
+        <!-- Front Pocket of Envelope -->
+        <div class="envelope-pocket">
+          <svg class="pocket-filigree" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L200,132 L400,0 L400,260 L0,260 Z" fill="url(#velvetGrad)" />
+            <path d="M0,0 L200,132 L400,0" fill="none" stroke="url(#goldStroke)" stroke-width="2" />
+            <path d="M18,242 L382,242" stroke="url(#goldStroke)" stroke-width="1" opacity="0.65" />
+            <defs>
+              <linearGradient id="velvetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5C1322" />
+                <stop offset="50%" stop-color="#440C18" />
+                <stop offset="100%" stop-color="#2D0710" />
+              </linearGradient>
+              <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#A67C2E" />
+                <stop offset="50%" stop-color="#F6E6B8" />
+                <stop offset="100%" stop-color="#A67C2E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Top Flap (rotates open in 3D) -->
+        <div class="envelope-flap">
+          <svg viewBox="0 0 400 155" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L400,0 L200,145 Z" fill="url(#flapGrad)" />
+            <path d="M2,1 L200,143 L398,1" fill="none" stroke="url(#goldStroke2)" stroke-width="2.2" />
+            <path d="M24,10 L200,128 L376,10" fill="none" stroke="url(#goldStroke2)" stroke-width="0.9" opacity="0.55" />
+            <defs>
+              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6B1628" />
+                <stop offset="100%" stop-color="#4A0E1B" />
+              </linearGradient>
+              <linearGradient id="goldStroke2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#B08434" />
+                <stop offset="50%" stop-color="#F7E8BC" />
+                <stop offset="100%" stop-color="#B08434" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Sculpted Royal Crimson & Gold Wax Seal -->
+        <button id="waxSealBtn" class="wax-seal" type="button" aria-label="Break wax seal and open invitation">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <span class="seal-ring" aria-hidden="true"></span>
+          <span class="seal-monogram">S &amp; N</span>
+          <span class="seal-sub">ROYAL SEAL</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="envelope-prompt">
+      <p class="prompt-text">Tap the Wax Seal to Unfold the Invitation</p>
+      <p class="prompt-sub">Sound on for the full royal experience</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: MAIN ROYAL MUGHAL DIGITAL INVITATION
+       ========================================================= -->
+  <main id="invitationMain" class="invitation-main hidden">
+    <!-- Top Royal Progress Accent -->
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- SECTION 1: THE ROYAL MUGHAL INVITATION CARD -->
+    <section id="cardHero" class="section hero-section">
+      <div class="royal-card reveal-up">
+        <!-- Intricate SVG Mughal Jharokha Arch Frame -->
+        <svg class="mughal-arch-frame" viewBox="0 0 800 1120" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B88A38" />
+              <stop offset="30%" stop-color="#F2DFAA" />
+              <stop offset="55%" stop-color="#C89B42" />
+              <stop offset="80%" stop-color="#F5E5B8" />
+              <stop offset="100%" stop-color="#9B7024" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Rectangular Gold Border -->
+          <rect x="14" y="14" width="772" height="1092" rx="6" fill="none" stroke="url(#archGold)" stroke-width="2.5" />
+          <rect x="24" y="24" width="752" height="1072" rx="4" fill="none" stroke="url(#archGold)" stroke-width="1" opacity="0.7" />
+          <!-- Mughal Scalloped Arch Path -->
+          <path d="M 32 1086 L 32 230
+                   C 32 185, 85 170, 120 135
+                   C 155 100, 195 108, 235 80
+                   C 275 52, 330 62, 400 28
+                   C 470 62, 525 52, 565 80
+                   C 605 108, 645 100, 680 135
+                   C 715 170, 768 185, 768 230
+                   L 768 1086 Z"
+                fill="none" stroke="url(#archGold)" stroke-width="2.6" />
+          <path d="M 42 1076 L 42 236
+                   C 42 195, 92 180, 126 146
+                   C 160 112, 200 119, 238 92
+                   C 278 65, 332 74, 400 42
+                   C 468 74, 522 65, 562 92
+                   C 600 119, 640 112, 674 146
+                   C 708 180, 758 195, 758 236
+                   L 758 1076 Z"
+                fill="none" stroke="url(#archGold)" stroke-width="1" opacity="0.7" />
+        </svg>
+
+        <!-- Ornamental Corner Filigree Accents -->
+        <span class="corner-ornament top-left" aria-hidden="true"></span>
+        <span class="corner-ornament top-right" aria-hidden="true"></span>
+        <span class="corner-ornament bottom-left" aria-hidden="true"></span>
+        <span class="corner-ornament bottom-right" aria-hidden="true"></span>
+
+        <div class="royal-card-content">
+          <!-- Crown Finial -->
+          <div class="mughal-finial" aria-hidden="true">✦ ❖ ✦</div>
+
+          <!-- Bismillah Calligraphy -->
+          <p class="bismillah-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+          <p class="bismillah-english">
+            “In the name of Almighty Allah,<br />
+            the most Gracious &amp; the most Merciful”
+          </p>
+
+          <!-- Personalized Welcome Pill -->
+          <div id="heroGuestBadge" class="hero-guest-badge">
+            <span>Assalamu Alaikum &amp; Warmest Greetings</span>
+          </div>
+
+          <p class="cordial-intro">
+            We cordially request the pleasure of<br />
+            your gracious presence and blessings at the
+          </p>
+
+          <!-- Framed Heading -->
+          <div class="ceremony-ribbon">
+            <span class="ribbon-line"></span>
+            <h2 class="ceremony-title">Wedding Ceremony of</h2>
+            <span class="ribbon-line"></span>
+          </div>
+
+          <!-- Exact Sequence from the Printed Card -->
+          <div class="couple-block">
+            <h1 class="couple-name">Anika Jahan Shristy</h1>
+            <p class="parents-label">Daughter of</p>
+            <p class="parents-names">Md Azizur Rahman &amp; Sohely Afroz</p>
+
+            <div class="with-divider">
+              <span class="with-line"></span>
+              <span class="with-text">With</span>
+              <span class="with-line"></span>
+            </div>
+
+            <h1 class="couple-name">Mir Nabil Mahmud</h1>
+            <p class="parents-label">Son of</p>
+            <p class="parents-names">Mir Abdul Karim &amp; Naznin Akhter</p>
+          </div>
+
+          <!-- Mughal Floral Divider -->
+          <div class="ornate-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 40 24" width="38" height="22" fill="currentColor">
+              <path d="M20 2 L25 12 L20 22 L15 12 Z M8 12 L13 8 L13 16 Z M32 12 L27 8 L27 16 Z" />
+            </svg>
+            <span></span>
+          </div>
+
+          <!-- Date & Time Showcase -->
+          <div class="date-showcase">
+            <p class="insha-allah">In Sha Allah on</p>
+            <p class="date-month">JANUARY</p>
+
+            <div class="date-grid">
+              <div class="date-side">
+                <span class="date-rule"></span>
+                <span class="date-detail">SATURDAY</span>
+                <span class="date-rule"></span>
+              </div>
+              <div class="date-day-wrap">
+                <span class="date-day">16</span>
+                <span class="date-year">2027</span>
+              </div>
+              <div class="date-side">
+                <span class="date-rule"></span>
+                <span class="date-detail">AT 7:00 PM</span>
+                <span class="date-rule"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brief Venue on Card -->
+          <div class="card-venue-summary">
+            <p class="venue-script-label">Venue</p>
+            <p class="venue-name-main">Emmanuelle’s Convention Center</p>
+            <p class="venue-address-main">Road No. 2, Dhanmondi, Dhaka-1205</p>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="hero-actions">
+            <a href="#rsvpSection" class="btn-royal-primary">
+              <span>Confirm Attendance (RSVP)</span>
+            </a>
+            <button id="heroCalendarBtn" type="button" class="btn-royal-outline">
+              <span>Save the Date</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QURANIC BLESSINGS, WARM GREETING & REQUEST FOR DUAS -->
+    <section id="blessingsSection" class="section blessings-section">
+      <div class="container">
+        <div class="mughal-panel reveal-up">
+          <div class="section-emblem" aria-hidden="true">❖</div>
+          <p class="section-eyebrow">A Sacred Bond</p>
+          <h2 class="section-heading">Joined in Love, Mercy &amp; Barakah</h2>
+
+          <!-- Quranic Verse Card -->
+          <div class="quran-box">
+            <p class="quran-arabic" lang="ar" dir="rtl">
+              وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+            </p>
+            <blockquote class="quran-translation">
+              “And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts. Indeed, in that are signs for a people who give thought.”
+            </blockquote>
+            <p class="quran-reference">— Surah Ar-Rum (30:21)</p>
+          </div>
+
+          <div class="quran-mini-quote">
+            <span lang="ar" dir="rtl" class="mini-arabic">وَخَلَقْنَاكُمْ أَزْوَاجًا</span>
+            <span class="mini-eng">“And We created you in pairs.” — Surah An-Naba (78:8)</span>
+          </div>
+
+          <!-- Heartfelt Message to Guests -->
+          <div class="guest-message-grid">
+            <div class="message-card">
+              <div class="msg-icon" aria-hidden="true">✦</div>
+              <h3>A Warm Welcome to You</h3>
+              <p>
+                As we step into a new chapter of our lives by the grace of Almighty Allah, we feel deeply honored to share this royal invitation with you. Whether you are family, a cherished friend, or a valued colleague, your place in our lives makes this celebration truly meaningful.
+              </p>
+            </div>
+            <div class="message-card">
+              <div class="msg-icon" aria-hidden="true">✦</div>
+              <h3>Your Presence Is Our Greatest Gift</h3>
+              <p>
+                More than anything else, your gracious presence on this blessed evening will fill our hearts with immense joy and complete our celebration. We would be truly delighted to welcome you and share this unforgettable night together.
+              </p>
+            </div>
+            <div class="message-card">
+              <div class="msg-icon" aria-hidden="true">✦</div>
+              <h3>We Humbly Seek Your Duas</h3>
+              <p>
+                Above all, we earnestly request your heartfelt prayers and Duas for <strong>Anika Jahan Shristy &amp; Mir Nabil Mahmud</strong> — that Allah (SWT) blesses their union with endless Barakah, peace, mutual respect, and a lifetime of happiness.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROYAL COUNTDOWN TIMER -->
+    <section id="countdownSection" class="section countdown-section">
+      <div class="container">
+        <div class="countdown-wrapper reveal-up">
+          <p class="section-eyebrow">Counting the Moments</p>
+          <h2 class="section-heading">Until the Blessed Evening</h2>
+          <p class="countdown-sub">Saturday, 16 January 2027 · 7:00 PM (Dhaka Time)</p>
+
+          <div id="countdownGrid" class="countdown-grid" role="timer" aria-live="polite">
+            <div class="countdown-arch">
+              <span id="cdDays" class="cd-value">00</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="countdown-arch">
+              <span id="cdHours" class="cd-value">00</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="countdown-arch">
+              <span id="cdMinutes" class="cd-value">00</span>
+              <span class="cd-label">Minutes</span>
+            </div>
+            <div class="countdown-arch">
+              <span id="cdSeconds" class="cd-value">00</span>
+              <span class="cd-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="calendar-actions">
+            <a id="googleCalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-royal-gold">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Add to Google Calendar</span>
+            </a>
+            <button id="downloadIcsBtn" type="button" class="btn-royal-ghost">
+              <span>Download Calendar (.ics)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE ROYAL VENUE & LIVE LOCATION MAP -->
+    <section id="venueSection" class="section venue-section">
+      <div class="container">
+        <div class="mughal-panel reveal-up">
+          <div class="section-emblem" aria-hidden="true">❖</div>
+          <p class="section-eyebrow">The Grand Venue</p>
+          <h2 class="section-heading">Emmanuelle’s Convention Center</h2>
+          <p class="venue-subtitle">Road No. 2, Dhanmondi, Dhaka-1205 (Shimanto Square)</p>
+
+          <div class="venue-grid">
+            <!-- Royal Banquet Hall Visual -->
+            <div class="venue-photo-card">
+              <div class="venue-photo-frame">
+                <img src="assets/venue-hall.jpg" alt="Royal Mughal Wedding Banquet Ambience for Emmanuelle's Convention Center" loading="lazy" />
+                <div class="venue-photo-overlay">
+                  <span class="venue-badge">Saturday · 16 Jan 2027 · 7:00 PM</span>
+                </div>
+              </div>
+              <div class="venue-info-strip">
+                <div>
+                  <h4>Emmanuelle’s Convention Center</h4>
+                  <p>Road No. 2, Dhanmondi, Dhaka-1205</p>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Emmanuelle's+Convention+Center+Road+No.+2+Dhanmondi+Dhaka+1205"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-royal-primary btn-sm"
+                >
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Embedded Google Map -->
+            <div class="venue-map-card">
+              <div class="map-frame-wrap">
+                <iframe
+                  title="Google Map — Emmanuelle's Convention Center, Road No. 2, Dhanmondi, Dhaka-1205"
+                  src="https://maps.google.com/maps?q=Emmanuelle's+Convention+Center,+Road+No.+2,+Dhanmondi,+Dhaka-1205&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="map-footer">
+                <span>Tap the map to zoom or open turn-by-turn navigation</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Emmanuelle's+Convention+Center+Road+No.+2+Dhanmondi+Dhaka+1205"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-link"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRIVATE RSVP & DUAS / WISHES -->
+    <section id="rsvpSection" class="section rsvp-section">
+      <div class="container">
+        <div class="rsvp-card reveal-up">
+          <div class="section-emblem" aria-hidden="true">❖</div>
+          <p class="section-eyebrow">Kindly Respond</p>
+          <h2 class="section-heading">RSVP &amp; Send Your Blessings</h2>
+          <p class="rsvp-intro">
+            Please let us know if you will be able to grace us with your presence and share a heartfelt Dua or wish for the couple.
+          </p>
+          <p class="privacy-pill">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Private Response — Visible Only to the Hosts</span>
+          </p>
+
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <!-- Guest Name -->
+            <div class="form-group">
+              <label for="guestName">Your Full Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="guestName"
+                name="name"
+                placeholder="e.g., Tanvir Ahmed / Dr. Rahman & Family"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <!-- Attendance Status -->
+            <div class="form-group">
+              <label>Will You Be Attending? <span class="req">*</span></label>
+              <div class="status-options" role="radiogroup" aria-label="Attendance Status">
+                <label class="status-card">
+                  <input type="radio" name="status" value="Attending" checked />
+                  <span class="status-body">
+                    <span class="status-icon">✓</span>
+                    <span class="status-title">Joyfully Attending</span>
+                    <span class="status-desc">In Sha Allah, I’ll be there</span>
+                  </span>
+                </label>
+
+                <label class="status-card">
+                  <input type="radio" name="status" value="Maybe" />
+                  <span class="status-body">
+                    <span class="status-icon">?</span>
+                    <span class="status-title">Not Sure Yet</span>
+                    <span class="status-desc">Will try my best to join</span>
+                  </span>
+                </label>
+
+                <label class="status-card">
+                  <input type="radio" name="status" value="Not Attending" />
+                  <span class="status-body">
+                    <span class="status-icon">✕</span>
+                    <span class="status-title">Unable to Attend</span>
+                    <span class="status-desc">Sending my warmest Duas</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Number of Guests (Hidden automatically if "Not Attending") -->
+            <div id="guestCountGroup" class="form-group">
+              <label for="guestCountInput">Total Number of Guests (Including Yourself) <span class="req">*</span></label>
+              <div class="guest-stepper-wrap">
+                <div class="stepper">
+                  <button type="button" id="decreaseGuests" class="stepper-btn" aria-label="Decrease guests">−</button>
+                  <input type="number" id="guestCountInput" name="guests" value="1" min="1" max="20" readonly />
+                  <button type="button" id="increaseGuests" class="stepper-btn" aria-label="Increase guests">+</button>
+                </div>
+                <div class="quick-counts" aria-label="Quick select number of guests">
+                  <button type="button" class="quick-count-btn active" data-count="1">1</button>
+                  <button type="button" class="quick-count-btn" data-count="2">2</button>
+                  <button type="button" class="quick-count-btn" data-count="3">3</button>
+                  <button type="button" class="quick-count-btn" data-count="4">4</button>
+                  <button type="button" class="quick-count-btn" data-count="5">5</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-column optional fields -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="guestPhone">Phone Number <span class="opt">(Optional)</span></label>
+                <input
+                  type="tel"
+                  id="guestPhone"
+                  name="phone"
+                  placeholder="e.g., 017XXXXXXXX"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="guestRelation">How Do You Know Us? <span class="opt">(Optional)</span></label>
+                <select id="guestRelation" name="relation">
+                  <option value="">Select group...</option>
+                  <option value="Family / Relative">Family / Relative</option>
+                  <option value="Office Colleague">Office Colleague</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Well-Wisher">Well-Wisher</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Duas & Wishes -->
+            <div class="form-group">
+              <label for="guestWishes">Duas &amp; Warm Wishes for the Couple <span class="opt">(Optional)</span></label>
+              <textarea
+                id="guestWishes"
+                name="wishes"
+                rows="4"
+                placeholder="Write a heartfelt Dua, blessing, or warm note for Anika Jahan Shristy & Mir Nabil Mahmud..."
+              ></textarea>
+            </div>
+
+            <p id="rsvpError" class="form-error hidden" role="alert"></p>
+
+            <button id="rsvpSubmitBtn" type="submit" class="btn-royal-primary btn-full">
+              <span class="btn-text">Send Private RSVP &amp; Blessings</span>
+              <span class="btn-spinner hidden" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <!-- Private Thank You Confirmation State -->
+          <div id="rsvpSuccess" class="rsvp-success hidden" aria-live="polite">
+            <div class="success-seal">✦</div>
+            <h3 id="successTitle">JazakAllahu Khayran!</h3>
+            <p id="successMessage" class="success-msg">
+              Thank you for confirming your response and sending your heartfelt blessings. Your response has been privately received by the hosts.
+            </p>
+            <button id="editRsvpBtn" type="button" class="btn-royal-outline btn-sm">
+              Submit Another Response
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ONE-CLICK CALL & WHATSAPP CONTACT -->
+    <section id="contactSection" class="section contact-section">
+      <div class="container">
+        <div class="contact-wrapper reveal-up">
+          <p class="section-eyebrow">For Directions &amp; Assistance</p>
+          <h2 class="section-heading">RSVP Contact Desk</h2>
+          <p class="contact-sub">Feel free to reach out via direct call or WhatsApp with one tap.</p>
+
+          <div class="contact-grid">
+            <!-- Contact 1 -->
+            <div class="contact-card">
+              <p class="contact-label">RSVP Line I</p>
+              <p class="contact-number">01533-510382</p>
+              <div class="contact-actions">
+                <a href="tel:+8801533510382" class="contact-btn call-btn">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>Call</span>
+                </a>
+                <a
+                  href="https://wa.me/8801533510382?text=Assalamu%20Alaikum!%20Reaching%20out%20regarding%20the%20Wedding%20Ceremony%20of%20Anika%20Jahan%20Shristy%20%26%20Mir%20Nabil%20Mahmud."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-btn wa-btn"
+                >
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.41z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact 2 -->
+            <div class="contact-card">
+              <p class="contact-label">RSVP Line II</p>
+              <p class="contact-number">01620-140022</p>
+              <div class="contact-actions">
+                <a href="tel:+8801620140022" class="contact-btn call-btn">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>Call</span>
+                </a>
+                <a
+                  href="https://wa.me/8801620140022?text=Assalamu%20Alaikum!%20Reaching%20out%20regarding%20the%20Wedding%20Ceremony%20of%20Anika%20Jahan%20Shristy%20%26%20Mir%20Nabil%20Mahmud."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-btn wa-btn"
+                >
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.41z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="royal-footer">
+      <div class="footer-emblem" aria-hidden="true">✦ ❖ ✦</div>
+      <p class="footer-names">Anika Jahan Shristy &amp; Mir Nabil Mahmud</p>
+      <p class="footer-date">16 January 2027 · Dhaka, Bangladesh</p>
+      <p class="footer-dua">May Allah bless this union with eternal love, peace, and Barakah. Ameen.</p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
