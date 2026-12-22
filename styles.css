@@ -568,15 +568,16 @@ body {
 
 .hero-guest-badge {
   display: inline-block;
-  padding: 6px 18px;
+  padding: 6px 20px;
   border-radius: 999px;
   border: 1px solid rgba(181, 137, 49, 0.45);
   background: rgba(181, 137, 49, 0.1);
   color: var(--velvet-maroon);
-  font-family: var(--font-caps);
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   margin-bottom: 20px;
 }
 
@@ -624,6 +625,7 @@ body {
   color: #1f1710;
   margin: 0;
   line-height: 1.15;
+  text-transform: capitalize;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -640,6 +642,7 @@ body {
   font-size: clamp(1.08rem, 2.5vw, 1.24rem);
   font-weight: 600;
   color: var(--ink-dark);
+  text-transform: capitalize;
   margin: 0;
 }
 

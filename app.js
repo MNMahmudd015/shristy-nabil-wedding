@@ -18,12 +18,19 @@
   /* ------------------------------------------------------------------------
      1. PERSONALIZED GUEST GREETING (?to=Guest+Name)
      ------------------------------------------------------------------------ */
+  function toTitleCase(str) {
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/(^|\s|[.-])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+  }
+
   function initPersonalization() {
     const params = new URLSearchParams(window.location.search);
     const guestParam = (params.get("to") || params.get("guest") || "").trim();
     if (!guestParam) return;
 
-    const cleanName = guestParam.replace(/[<>]/g, "").slice(0, 60);
+    const cleanName = toTitleCase(guestParam.replace(/[<>]/g, "").slice(0, 60));
     const envGreeting = document.getElementById("personalizedGreeting");
     const heroBadge = document.getElementById("heroGuestBadge");
     const nameInput = document.getElementById("guestName");
@@ -367,7 +374,8 @@
       e.preventDefault();
       errorEl.classList.add("hidden");
 
-      const name = document.getElementById("guestName").value.trim();
+      const rawName = document.getElementById("guestName").value.trim();
+      const name = toTitleCase(rawName);
       const status = form.querySelector('input[name="status"]:checked')?.value || "Attending";
       const guests = status === "Not Attending" ? 0 : Number(guestCountInput.value) || 1;
       const phone = document.getElementById("guestPhone").value.trim();
